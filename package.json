@@ -1,0 +1,19 @@
+{
+  "name": "job-radar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A personal job-intelligence pipeline: poll ATS sources, normalize, dedup, score against your profile, and push ranked matches to Telegram.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "bot": "node --env-file=.env src/bot.js",
+    "dry": "node --env-file=.env src/index.js --dry",
+    "companies:build": "node scripts/build-companies.js --limit=500",
+    "tg:id": "node --env-file=.env scripts/telegram-setup.js id",
+    "tg:test": "node --env-file=.env scripts/telegram-setup.js test"
+  },
+  "license": "MIT"
+}

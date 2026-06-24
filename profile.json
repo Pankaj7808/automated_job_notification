@@ -1,0 +1,61 @@
+{
+  "$comment": "YOU: edit this. Scoring + filtering are driven entirely by this file — no code changes needed to retune.",
+
+  "skills": [
+    "javascript",
+    "typescript",
+    "react",
+    "redux",
+    "node",
+    "node.js",
+    "express",
+    "mongodb",
+    "mongoose",
+    "rest",
+    "rest api",
+    "docker",
+    "gcp",
+    "google cloud",
+    "cloud run",
+    "ci/cd",
+    "github actions",
+    "vite",
+    "webpack",
+    "material ui",
+    "python",
+    "mern",
+    "full stack",
+    "microservices"
+  ],
+
+  "years": { "min": 2, "max": 3 },
+
+  "targetCompanies": [
+    "Razorpay",
+    "CRED",
+    "Groww",
+    "PhonePe",
+    "Postman",
+    "Meesho",
+    "Paytm",
+    "Zeta"
+  ],
+
+  "locations": ["india", "mumbai", "bengaluru", "pune", "hyderabad", "remote"],
+
+  "salaryFloor": 0,
+
+  "filters": {
+    "titleInclude": "(software engineer|software development engineer|sde|member of technical staff|\\bmts\\b|backend|back[- ]?end|full[- ]?stack|node\\.?js|developer|react|frontend|front[- ]?end|platform engineer|application engineer|web engineer)",
+    "seniorityExclude": "(senior|staff|principal|lead|manager|director|head of|vp |intern|sde[- ]?(3|iii)|sse)",
+    "locationInclude": "(india|bengaluru|bangalore|mumbai|pune|hyderabad|delhi|gurgaon|gurugram|noida|chennai)",
+    "acceptRemote": true,
+    "remoteForeignExclude": "(canada|\\bcan\\b|united states|\\bu\\.?s\\.?a?\\b|\\buk\\b|united kingdom|england|ireland|europe|\\bemea\\b|\\beu\\b|latam|argentina|brazil|mexico|colombia|singapore|malaysia|philippines|indonesia|vietnam|germany|france|poland|portugal|spain|netherlands|sweden|australia|\\bnz\\b|japan|china|korea|nigeria|kenya|egypt|south africa|uae|dubai|saudi|california|new york|texas|washington|seattle|boston|austin|chicago|denver|atlanta|san francisco|los angeles|bay area|\\bca\\b|\\bny\\b|\\bus\\b)"
+  },
+
+  "maxAgeDays": 15,
+
+  "notifyThreshold": 40,
+  "notifyMax": 15,
+  "instantAlertScore": 80
+}

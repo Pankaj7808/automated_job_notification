@@ -1,0 +1,41 @@
+name: job-radar
+
+on:
+  schedule:
+    # 02:30 UTC = 08:00 IST — the morning digest.
+    - cron: '30 2 * * *'
+  workflow_dispatch: {} # let you trigger a run manually from the Actions tab
+
+# Only one run at a time; never overlap and double-notify.
+concurrency:
+  group: job-radar
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to commit data/seen.json back to the repo
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Job Radar
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          REFERRAL_ANCHOR: ${{ secrets.REFERRAL_ANCHOR }}
+        run: node src/index.js
+
+      # GitHub Actions runners are ephemeral, so persist state back to the repo
+      # (§9). This is the v1 "external storage". v2 → SQLite/Firestore.
+      - name: Persist seen state
+        run: |
+          git config user.name  "job-radar-bot"
+          git config user.email "actions@github.com"
+          git add data/seen.json || true
+          git diff --staged --quiet || git commit -m "chore: update seen state [skip ci]"
+          git push || true

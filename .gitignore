@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.local
+*.log
+
+# Personal state — chat IDs, applied history. Keep out of the repo.
+data/
+*.tmp
